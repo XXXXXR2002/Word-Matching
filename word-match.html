@@ -3,55 +3,198 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>🌟 詞語對對碰 🌟</title>
+    <title>🌟 詞語對對碰 · 進階版 🌟</title>
     <style>
-        /* ===== 全局重置 & 字體 ===== */
+        /* ========== 全局 ========== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             user-select: none;
         }
-
         body {
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             background: linear-gradient(145deg, #f9e7b2 0%, #f5d0a9 100%);
             font-family: 'Comic Sans MS', 'Chalkboard SE', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-            padding: 16px;
-            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
         }
-
-        /* ===== 遊戲容器 ===== */
-        .game-wrapper {
-            max-width: 700px;
+        .app-container {
+            max-width: 900px;
             width: 100%;
-            background: rgba(255, 248, 235, 0.75);
+            background: rgba(255, 248, 235, 0.8);
             backdrop-filter: blur(8px);
-            border-radius: 56px;
-            padding: 28px 24px 36px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), inset 0 2px 8px rgba(255, 255, 255, 0.6);
+            border-radius: 48px;
+            padding: 24px 28px 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
             border: 2px solid rgba(255, 215, 150, 0.5);
-            transition: all 0.3s ease;
         }
 
-        /* ===== 標題區 ===== */
+        /* ========== 管理面板 ========== */
+        .manager {
+            background: rgba(255, 235, 210, 0.5);
+            border-radius: 32px;
+            padding: 18px 20px 20px;
+            margin-bottom: 22px;
+            box-shadow: inset 0 2px 8px rgba(255,255,255,0.5), 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .manager-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #4d2e1e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .manager-title span {
+            font-size: 26px;
+        }
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+        .input-row label {
+            font-weight: 600;
+            color: #4d2e1e;
+            font-size: 16px;
+        }
+        .input-row input {
+            flex: 1 1 140px;
+            padding: 10px 16px;
+            border: 2px solid #e8d5b8;
+            border-radius: 30px;
+            font-size: 18px;
+            background: #fffbf2;
+            outline: none;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .input-row input:focus {
+            border-color: #b58cd9;
+            box-shadow: 0 0 0 3px rgba(181, 140, 217, 0.25);
+        }
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: #6b3f2b;
+            color: #ffefd6;
+            box-shadow: 0 4px 0 #3d2417;
+        }
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #3d2417;
+        }
+        .btn-danger {
+            background: #c94a4a;
+            color: #fff;
+            box-shadow: 0 4px 0 #7a2a2a;
+        }
+        .btn-danger:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #7a2a2a;
+        }
+        .btn-success {
+            background: #3da55d;
+            color: #fff;
+            box-shadow: 0 4px 0 #1f6a3a;
+        }
+        .btn-success:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #1f6a3a;
+        }
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 15px;
+        }
+
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            margin-top: 6px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding: 6px 4px;
+        }
+        .word-tag {
+            background: #fffbf2;
+            border-radius: 30px;
+            padding: 6px 16px 6px 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            border: 2px solid #e8d5b8;
+            font-size: 18px;
+            font-weight: 600;
+            color: #3d2417;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .word-tag .pair-info {
+            display: flex;
+            gap: 10px;
+        }
+        .word-tag .pair-info .char {
+            color: #6b3f2b;
+        }
+        .word-tag .pair-info .pinyin {
+            color: #1f6b8f;
+        }
+        .word-tag .del-btn {
+            background: none;
+            border: none;
+            color: #b13e3e;
+            font-size: 20px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 2px;
+            transition: 0.1s;
+        }
+        .word-tag .del-btn:hover {
+            transform: scale(1.3);
+            color: #d45a5a;
+        }
+        .word-count {
+            font-size: 16px;
+            color: #6b3f2b;
+            margin-left: auto;
+            font-weight: 600;
+        }
+
+        /* ========== 遊戲區 ========== */
+        .game-area {
+            margin-top: 4px;
+        }
         .header {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             gap: 10px;
         }
-
         .title {
             font-size: 28px;
             font-weight: 700;
             color: #6b3f2b;
-            text-shadow: 2px 2px 0 #f0d5b0, 0 4px 12px rgba(107, 63, 43, 0.15);
+            text-shadow: 2px 2px 0 #f0d5b0;
             letter-spacing: 2px;
             display: flex;
             align-items: center;
@@ -60,7 +203,6 @@
         .title span {
             font-size: 30px;
         }
-
         .stats {
             display: flex;
             align-items: center;
@@ -71,9 +213,7 @@
             border-radius: 40px;
             box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.08);
         }
-
-        .timer,
-        .pair-count {
+        .timer, .pair-count {
             font-size: 20px;
             font-weight: 600;
             color: #4d2e1e;
@@ -81,8 +221,7 @@
             align-items: center;
             gap: 6px;
         }
-        .timer .num,
-        .pair-count .num {
+        .timer .num, .pair-count .num {
             background: #6b3f2b;
             color: #ffefd6;
             padding: 2px 14px;
@@ -96,7 +235,6 @@
             min-width: 40px;
         }
 
-        /* ===== 訊息提示 ===== */
         .message-area {
             text-align: center;
             font-size: 24px;
@@ -110,27 +248,22 @@
             transition: all 0.3s ease;
             letter-spacing: 1px;
         }
-        .message-area.success {
-            color: #2d7d3f;
-        }
-        .message-area.fail {
-            color: #b13e3e;
-        }
+        .message-area.success { color: #2d7d3f; }
+        .message-area.fail { color: #b13e3e; }
         .message-area.complete {
             color: #c76f1e;
             font-size: 28px;
             background: rgba(255, 215, 0, 0.25);
         }
 
-        /* ===== 卡牌網格 ===== */
+        /* ===== 卡片網格 ===== */
         .card-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 14px;
             margin: 10px 0 20px;
         }
-
-        /* ===== 單張卡牌 ===== */
+        /* 如果卡片很少，自动调整列数，但保留4列布局，空位自动填充 */
         .card {
             aspect-ratio: 3 / 4;
             perspective: 800px;
@@ -143,7 +276,6 @@
         .card:active:not(.matched):not(.flipped) {
             transform: scale(0.94);
         }
-
         .card-inner {
             position: relative;
             width: 100%;
@@ -153,13 +285,9 @@
             border-radius: 24px;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         }
-
-        /* 翻轉狀態 */
         .card.flipped .card-inner {
             transform: rotateY(180deg);
         }
-
-        /* 卡牌正面 & 背面 */
         .card-face {
             position: absolute;
             width: 100%;
@@ -177,8 +305,6 @@
             transition: box-shadow 0.3s ease, border 0.3s ease;
             border: 4px solid transparent;
         }
-
-        /* ---- 背面 ---- */
         .card-back {
             background: linear-gradient(145deg, #f9b84a, #e8922a);
             color: #fff4e0;
@@ -200,34 +326,16 @@
             letter-spacing: 2px;
             font-weight: 400;
         }
+        /* 不同背面颜色，循环使用 */
+        .card:nth-child(8n+1) .card-back { background: linear-gradient(145deg, #f9b84a, #e07c2a); }
+        .card:nth-child(8n+2) .card-back { background: linear-gradient(145deg, #6fc1e0, #3d93b5); }
+        .card:nth-child(8n+3) .card-back { background: linear-gradient(145deg, #b58cd9, #8c5fb0); }
+        .card:nth-child(8n+4) .card-back { background: linear-gradient(145deg, #f5a0a0, #d46a6a); }
+        .card:nth-child(8n+5) .card-back { background: linear-gradient(145deg, #7fcd8a, #4ca85a); }
+        .card:nth-child(8n+6) .card-back { background: linear-gradient(145deg, #f5c27b, #d99f4a); }
+        .card:nth-child(8n+7) .card-back { background: linear-gradient(145deg, #8fc9e8, #4f8fb5); }
+        .card:nth-child(8n+8) .card-back { background: linear-gradient(145deg, #e8a0c0, #c97090); }
 
-        /* 不同顏色的背面（隨機感） */
-        .card:nth-child(1) .card-back {
-            background: linear-gradient(145deg, #f9b84a, #e07c2a);
-        }
-        .card:nth-child(2) .card-back {
-            background: linear-gradient(145deg, #6fc1e0, #3d93b5);
-        }
-        .card:nth-child(3) .card-back {
-            background: linear-gradient(145deg, #b58cd9, #8c5fb0);
-        }
-        .card:nth-child(4) .card-back {
-            background: linear-gradient(145deg, #f5a0a0, #d46a6a);
-        }
-        .card:nth-child(5) .card-back {
-            background: linear-gradient(145deg, #7fcd8a, #4ca85a);
-        }
-        .card:nth-child(6) .card-back {
-            background: linear-gradient(145deg, #f5c27b, #d99f4a);
-        }
-        .card:nth-child(7) .card-back {
-            background: linear-gradient(145deg, #8fc9e8, #4f8fb5);
-        }
-        .card:nth-child(8) .card-back {
-            background: linear-gradient(145deg, #e8a0c0, #c97090);
-        }
-
-        /* ---- 正面 ---- */
         .card-front {
             background: #fffbf2;
             transform: rotateY(180deg);
@@ -238,24 +346,17 @@
             padding: 4px;
             word-break: break-word;
         }
-        /* 拼音樣式 */
         .card-front.pinyin {
             font-size: 36px;
             color: #1f6b8f;
             font-weight: 600;
             letter-spacing: 1px;
         }
-        .card-front.pinyin .tone-mark {
-            font-size: 28px;
-        }
-        /* 漢字樣式 */
         .card-front.char {
             font-size: 64px;
             color: #4d2e1e;
             font-weight: 700;
         }
-
-        /* 匹配成功狀態 */
         .card.matched .card-inner {
             transform: rotateY(180deg);
         }
@@ -281,43 +382,27 @@
         .card.matched:hover {
             transform: scale(0.97);
         }
-
-        /* 匹配失敗閃爍 */
         .card.wrong .card-inner {
             animation: shake 0.5s ease;
         }
         @keyframes shake {
-            0%,
-            100% {
-                transform: rotateY(180deg) translateX(0);
-            }
-            20% {
-                transform: rotateY(180deg) translateX(-10px);
-            }
-            40% {
-                transform: rotateY(180deg) translateX(10px);
-            }
-            60% {
-                transform: rotateY(180deg) translateX(-6px);
-            }
-            80% {
-                transform: rotateY(180deg) translateX(6px);
-            }
+            0%, 100% { transform: rotateY(180deg) translateX(0); }
+            20% { transform: rotateY(180deg) translateX(-10px); }
+            40% { transform: rotateY(180deg) translateX(10px); }
+            60% { transform: rotateY(180deg) translateX(-6px); }
+            80% { transform: rotateY(180deg) translateX(6px); }
         }
-        /* 失敗時紅色邊框 */
         .card.wrong .card-front {
             border-color: #d45a5a !important;
             border-width: 5px !important;
             background: #fde8e8 !important;
         }
 
-        /* ===== 底部按鈕 ===== */
         .footer {
             display: flex;
             justify-content: center;
             margin-top: 6px;
         }
-
         .btn-restart {
             background: linear-gradient(145deg, #6b3f2b, #4d2e1e);
             border: none;
@@ -329,7 +414,7 @@
             cursor: pointer;
             box-shadow: 0 6px 0 #2f1b12, 0 8px 20px rgba(0, 0, 0, 0.2);
             transition: all 0.08s linear;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 12px;
             letter-spacing: 2px;
@@ -343,11 +428,8 @@
             background: linear-gradient(145deg, #7d4f37, #5a3826);
             transform: scale(1.02);
         }
-        .btn-restart .icon {
-            font-size: 26px;
-        }
 
-        /* ===== 完成動畫（撒花） ===== */
+        /* ===== 撒花 ===== */
         .confetti-container {
             position: fixed;
             top: 0;
@@ -367,198 +449,206 @@
             opacity: 0.9;
         }
         @keyframes confettiFall {
-            0% {
-                transform: translateY(-20px) rotate(0deg) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(110vh) rotate(720deg) scale(0.3);
-                opacity: 0;
-            }
+            0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg) scale(0.3); opacity: 0; }
         }
 
         /* ===== 響應式 ===== */
-        @media (max-width: 600px) {
-            .game-wrapper {
-                padding: 16px 14px 24px;
-                border-radius: 32px;
-            }
-            .title {
-                font-size: 22px;
-            }
-            .title span {
-                font-size: 24px;
-            }
-            .stats {
-                padding: 6px 14px;
-                gap: 12px;
-            }
-            .timer,
-            .pair-count {
-                font-size: 16px;
-            }
-            .timer .num,
-            .pair-count .num {
-                font-size: 18px;
-                min-width: 44px;
-                padding: 1px 10px;
-            }
-            .card-grid {
-                gap: 10px;
-            }
-            .card-front {
-                font-size: 34px;
-            }
-            .card-front.pinyin {
-                font-size: 26px;
-            }
-            .card-front.char {
-                font-size: 46px;
-            }
-            .card-back::after {
-                font-size: 40px;
-            }
-            .message-area {
-                font-size: 20px;
-                min-height: 40px;
-                line-height: 40px;
-            }
-            .message-area.complete {
-                font-size: 22px;
-            }
-            .btn-restart {
-                font-size: 18px;
-                padding: 12px 30px;
-            }
-            .card.matched .card-front::after {
-                font-size: 20px;
-                top: 4px;
-                right: 6px;
-            }
+        @media (max-width: 700px) {
+            .app-container { padding: 16px; }
+            .manager { padding: 14px; }
+            .input-row input { flex: 1 1 100px; font-size: 16px; }
+            .btn { font-size: 16px; padding: 8px 18px; }
+            .title { font-size: 24px; }
+            .stats { padding: 6px 14px; gap: 12px; }
+            .timer, .pair-count { font-size: 16px; }
+            .timer .num, .pair-count .num { font-size: 18px; min-width: 44px; }
+            .card-grid { gap: 10px; }
+            .card-front { font-size: 34px; }
+            .card-front.pinyin { font-size: 26px; }
+            .card-front.char { font-size: 46px; }
+            .card-back::after { font-size: 40px; }
+            .message-area { font-size: 20px; min-height: 40px; line-height: 40px; }
         }
-
-        @media (max-width: 420px) {
-            .card-grid {
-                gap: 8px;
-            }
-            .card-front {
-                font-size: 28px;
-            }
-            .card-front.pinyin {
-                font-size: 20px;
-            }
-            .card-front.char {
-                font-size: 36px;
-            }
-            .card-back::after {
-                font-size: 30px;
-            }
-            .title {
-                font-size: 18px;
-            }
-            .timer,
-            .pair-count {
-                font-size: 13px;
-            }
-            .timer .num,
-            .pair-count .num {
-                font-size: 14px;
-                min-width: 34px;
-                padding: 1px 6px;
-            }
-            .btn-restart {
-                font-size: 15px;
-                padding: 10px 22px;
-            }
-            .message-area {
-                font-size: 16px;
-                min-height: 34px;
-                line-height: 34px;
-            }
-            .card.matched .card-front::after {
-                font-size: 16px;
-                top: 2px;
-                right: 4px;
-            }
-        }
-
-        /* 當卡牌少時，保持美觀 */
-        @media (min-width: 700px) {
-            .card-grid {
-                gap: 18px;
-            }
-            .card-front {
-                font-size: 56px;
-            }
-            .card-front.pinyin {
-                font-size: 42px;
-            }
-            .card-front.char {
-                font-size: 76px;
-            }
+        @media (max-width: 480px) {
+            .card-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+            .card-front { font-size: 26px; }
+            .card-front.pinyin { font-size: 18px; }
+            .card-front.char { font-size: 34px; }
+            .card-back::after { font-size: 30px; }
+            .btn { font-size: 14px; padding: 6px 14px; }
+            .input-row input { font-size: 14px; padding: 8px 12px; }
+            .word-tag { font-size: 15px; padding: 4px 12px 4px 16px; }
+            .title { font-size: 20px; }
+            .stats { gap: 8px; padding: 4px 12px; }
+            .timer, .pair-count { font-size: 14px; }
+            .timer .num, .pair-count .num { font-size: 15px; min-width: 34px; padding: 1px 8px; }
+            .btn-restart { font-size: 16px; padding: 10px 28px; }
+            .message-area { font-size: 16px; min-height: 34px; line-height: 34px; }
         }
     </style>
 </head>
-
 <body>
-
-    <div class="game-wrapper">
-        <!-- 標題 + 統計 -->
-        <div class="header">
-            <div class="title">
-                <span>🌟</span> 詞語對對碰 <span>🌟</span>
+    <div class="app-container">
+        <!-- ========== 管理面板 ========== -->
+        <div class="manager">
+            <div class="manager-title">
+                <span>📝</span> 詞庫管理
+                <span class="word-count" id="wordCountDisplay">共 0 組</span>
             </div>
-            <div class="stats">
-                <div class="timer">
-                    ⏱️ <span class="num" id="timerDisplay">0</span><span style="font-size:14px;font-weight:400;">秒</span>
-                </div>
-                <div class="pair-count">
-                    ✅ <span class="num" id="pairCount">0</span><span style="font-size:14px;font-weight:400;">/ 4</span>
-                </div>
+            <div class="input-row">
+                <label>漢字</label>
+                <input type="text" id="charInput" placeholder="例：銀" maxlength="4" />
+                <label>拼音</label>
+                <input type="text" id="pinyinInput" placeholder="例：yín" maxlength="10" />
+                <button class="btn btn-success" id="addWordBtn">➕ 添加</button>
+                <button class="btn btn-primary" id="resetDefaultBtn">↩️ 恢復預設</button>
+            </div>
+            <div class="word-list" id="wordListContainer">
+                <!-- 動態渲染詞條 -->
             </div>
         </div>
 
-        <!-- 訊息區 -->
-        <div class="message-area" id="messageArea">🎯 點擊卡牌，配對漢字與拼音！</div>
-
-        <!-- 卡牌網格 -->
-        <div class="card-grid" id="cardGrid"></div>
-
-        <!-- 底部 -->
-        <div class="footer">
-            <button class="btn-restart" id="restartBtn">
-                <span class="icon">🔄</span> 重新開始
-            </button>
+        <!-- ========== 遊戲區 ========== -->
+        <div class="game-area">
+            <div class="header">
+                <div class="title"><span>🌟</span> 詞語對對碰 <span>🌟</span></div>
+                <div class="stats">
+                    <div class="timer">⏱️ <span class="num" id="timerDisplay">0</span><span style="font-size:14px;font-weight:400;">秒</span></div>
+                    <div class="pair-count">✅ <span class="num" id="pairCount">0</span><span style="font-size:14px;font-weight:400;">/ <span id="totalPairs">0</span></span></div>
+                </div>
+            </div>
+            <div class="message-area" id="messageArea">🎯 點擊卡牌，配對漢字與拼音！</div>
+            <div class="card-grid" id="cardGrid"></div>
+            <div class="footer">
+                <button class="btn-restart" id="restartBtn"><span class="icon">🔄</span> 重新開始</button>
+            </div>
         </div>
     </div>
 
-    <!-- 撒花容器 -->
     <div class="confetti-container" id="confettiContainer"></div>
 
     <script>
         // ============================================================
-        //  遊戲資料
+        //  核心數據：詞庫（可變）
         // ============================================================
-        const PAIRS = [
-            { pairId: 0, char: '銀', pinyin: 'yín' },
-            { pairId: 1, char: '術', pinyin: 'shù' },
-            { pairId: 2, char: '觀', pinyin: 'guān' },
-            { pairId: 3, char: '繩', pinyin: 'shéng' },
+        const DEFAULT_PAIRS = [
+            { char: '銀', pinyin: 'yín' },
+            { char: '術', pinyin: 'shù' },
+            { char: '觀', pinyin: 'guān' },
+            { char: '繩', pinyin: 'shéng' }
         ];
 
-        // 由 PAIRS 生成卡牌數據 (8 張)
+        let wordPairs = []; // 當前詞庫
+
+        // ============================================================
+        //  DOM 參考
+        // ============================================================
+        const grid = document.getElementById('cardGrid');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const pairCountDisplay = document.getElementById('pairCount');
+        const totalPairsSpan = document.getElementById('totalPairs');
+        const messageArea = document.getElementById('messageArea');
+        const restartBtn = document.getElementById('restartBtn');
+        const confettiContainer = document.getElementById('confettiContainer');
+        const wordListContainer = document.getElementById('wordListContainer');
+        const wordCountDisplay = document.getElementById('wordCountDisplay');
+        const charInput = document.getElementById('charInput');
+        const pinyinInput = document.getElementById('pinyinInput');
+        const addWordBtn = document.getElementById('addWordBtn');
+        const resetDefaultBtn = document.getElementById('resetDefaultBtn');
+
+        // ============================================================
+        //  遊戲狀態
+        // ============================================================
+        let cards = [];
+        let cardElements = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let isLocked = false;
+        let timerInterval = null;
+        let seconds = 0;
+        let gameCompleted = false;
+
+        // ============================================================
+        //  詞庫管理函數
+        // ============================================================
+        function loadDefaultPairs() {
+            wordPairs = DEFAULT_PAIRS.map(p => ({ ...p }));
+            renderWordList();
+            resetGame();
+        }
+
+        function renderWordList() {
+            wordListContainer.innerHTML = '';
+            wordPairs.forEach((pair, index) => {
+                const tag = document.createElement('span');
+                tag.className = 'word-tag';
+                tag.innerHTML = `
+                    <span class="pair-info">
+                        <span class="char">${pair.char}</span>
+                        <span class="pinyin">${pair.pinyin}</span>
+                    </span>
+                    <button class="del-btn" data-index="${index}">✕</button>
+                `;
+                wordListContainer.appendChild(tag);
+            });
+            // 綁定刪除事件
+            document.querySelectorAll('.word-tag .del-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const idx = parseInt(this.dataset.index, 10);
+                    deleteWordPair(idx);
+                });
+            });
+            wordCountDisplay.textContent = `共 ${wordPairs.length} 組`;
+            totalPairsSpan.textContent = wordPairs.length;
+        }
+
+        function addWordPair() {
+            const charVal = charInput.value.trim();
+            const pinyinVal = pinyinInput.value.trim();
+            if (!charVal || !pinyinVal) {
+                alert('請輸入完整的漢字和拼音！');
+                return;
+            }
+            // 簡單去重（可選）
+            const exists = wordPairs.some(p => p.char === charVal && p.pinyin === pinyinVal);
+            if (exists) {
+                alert('這個詞組已經在列表中了！');
+                return;
+            }
+            wordPairs.push({ char: charVal, pinyin: pinyinVal });
+            charInput.value = '';
+            pinyinInput.value = '';
+            renderWordList();
+            resetGame(); // 自動重置遊戲
+        }
+
+        function deleteWordPair(index) {
+            if (wordPairs.length <= 1) {
+                alert('至少要保留一組詞語才能遊戲喔！');
+                return;
+            }
+            wordPairs.splice(index, 1);
+            renderWordList();
+            resetGame();
+        }
+
+        // ============================================================
+        //  遊戲核心邏輯（與之前類似，但使用動態 wordPairs）
+        // ============================================================
         function buildCardData() {
             const cards = [];
-            PAIRS.forEach((p) => {
+            wordPairs.forEach((p, idx) => {
                 cards.push({
-                    id: `c-${p.pairId}-char`,
-                    pairId: p.pairId,
+                    id: `c-${idx}-char`,
+                    pairId: idx,
                     content: p.char,
                     type: 'char',
                 });
                 cards.push({
-                    id: `c-${p.pairId}-pinyin`,
-                    pairId: p.pairId,
+                    id: `c-${idx}-pinyin`,
+                    pairId: idx,
                     content: p.pinyin,
                     type: 'pinyin',
                 });
@@ -566,9 +656,6 @@
             return cards;
         }
 
-        // ============================================================
-        //  洗牌 (Fisher–Yates)
-        // ============================================================
         function shuffle(arr) {
             for (let i = arr.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -577,31 +664,7 @@
             return arr;
         }
 
-        // ============================================================
-        //  DOM 參考
-        // ============================================================
-        const grid = document.getElementById('cardGrid');
-        const timerDisplay = document.getElementById('timerDisplay');
-        const pairCountDisplay = document.getElementById('pairCount');
-        const messageArea = document.getElementById('messageArea');
-        const restartBtn = document.getElementById('restartBtn');
-        const confettiContainer = document.getElementById('confettiContainer');
-
-        // ============================================================
-        //  遊戲狀態
-        // ============================================================
-        let cards = []; // 當前卡牌數據 (含 UI 狀態)
-        let cardElements = []; // DOM 元素陣列
-        let flippedCards = []; // 當前翻開的卡牌 (最多2張)
-        let matchedPairs = 0; // 已配對數量
-        let isLocked = false; // 等待動畫時鎖定點擊
-        let timerInterval = null;
-        let seconds = 0;
-        let gameCompleted = false;
-
-        // ============================================================
-        //  計時器
-        // ============================================================
+        // ----- 計時器 -----
         function startTimer() {
             if (timerInterval) return;
             seconds = 0;
@@ -625,22 +688,17 @@
             timerDisplay.textContent = '0';
         }
 
-        // ============================================================
-        //  訊息
-        // ============================================================
+        // ----- 訊息 -----
         function setMessage(text, type = '') {
             messageArea.textContent = text;
             messageArea.className = 'message-area';
             if (type) messageArea.classList.add(type);
         }
 
-        // ============================================================
-        //  渲染卡牌
-        // ============================================================
+        // ----- 渲染卡片 -----
         function renderCards() {
             grid.innerHTML = '';
             cardElements = [];
-
             cards.forEach((card, index) => {
                 const cardDiv = document.createElement('div');
                 cardDiv.className = 'card';
@@ -653,16 +711,13 @@
                 const inner = document.createElement('div');
                 inner.className = 'card-inner';
 
-                // 背面
                 const back = document.createElement('div');
                 back.className = 'card-face card-back';
-                // 背面可加小字
                 const label = document.createElement('span');
                 label.className = 'card-label';
                 label.textContent = '❓';
                 back.appendChild(label);
 
-                // 正面
                 const front = document.createElement('div');
                 front.className = `card-face card-front ${card.type}`;
                 front.textContent = card.content;
@@ -671,52 +726,35 @@
                 inner.appendChild(front);
                 cardDiv.appendChild(inner);
                 grid.appendChild(cardDiv);
-
-                // 保存 DOM 引用
                 cardElements.push(cardDiv);
 
-                // 點擊事件
                 cardDiv.addEventListener('click', () => onCardClick(index));
             });
-
             updatePairCount();
         }
 
-        // ============================================================
-        //  更新配對計數
-        // ============================================================
         function updatePairCount() {
             pairCountDisplay.textContent = matchedPairs;
+            totalPairsSpan.textContent = wordPairs.length;
         }
 
-        // ============================================================
-        //  卡牌點擊邏輯
-        // ============================================================
+        // ----- 點擊邏輯 -----
         function onCardClick(index) {
-            // 各種不可點擊的情況
             if (isLocked) return;
             if (gameCompleted) return;
-
             const el = cardElements[index];
             if (!el) return;
-
-            // 已匹配 or 已翻開
             if (el.dataset.matched === 'true') return;
             if (el.dataset.flipped === 'true') return;
-
-            // 如果已經有兩張翻開，不能點第三張
             if (flippedCards.length >= 2) return;
 
-            // ---- 翻轉卡牌 ----
             flipCard(el, true);
             const cardData = cards[index];
             flippedCards.push({ index, el, data: cardData });
 
-            // 如果剛好翻到兩張，檢查匹配
             if (flippedCards.length === 2) {
                 checkMatch();
             } else {
-                // 翻第一張時啟動計時器
                 if (!timerInterval && !gameCompleted) {
                     startTimer();
                 }
@@ -724,9 +762,6 @@
             }
         }
 
-        // ============================================================
-        //  翻轉 / 翻回
-        // ============================================================
         function flipCard(el, toFlipped) {
             if (toFlipped) {
                 el.classList.add('flipped');
@@ -737,46 +772,26 @@
             }
         }
 
-        function flipAllBack() {
-            flippedCards.forEach(({ el }) => {
-                if (el.dataset.matched !== 'true') {
-                    flipCard(el, false);
-                }
-            });
-            flippedCards = [];
-        }
-
-        // ============================================================
-        //  匹配檢查
-        // ============================================================
         function checkMatch() {
             isLocked = true;
-
             const [first, second] = flippedCards;
             const isMatch = first.data.pairId === second.data.pairId &&
                 first.data.type !== second.data.type;
 
             if (isMatch) {
-                // ---- 匹配成功 ----
                 setMessage('🎉 太棒了！配對成功！', 'success');
-                // 標記為已匹配
                 first.el.dataset.matched = 'true';
                 second.el.dataset.matched = 'true';
                 first.el.classList.add('matched');
                 second.el.classList.add('matched');
-
                 matchedPairs++;
                 updatePairCount();
-
-                // 清除暫存
                 flippedCards = [];
                 isLocked = false;
 
-                // 檢查是否全部完成
-                if (matchedPairs === PAIRS.length) {
+                if (matchedPairs === wordPairs.length) {
                     completeGame();
                 } else {
-                    // 繼續遊戲，訊息短暫顯示後恢復
                     setTimeout(() => {
                         if (!gameCompleted) {
                             setMessage('🎯 繼續配對吧！');
@@ -784,17 +799,12 @@
                     }, 800);
                 }
             } else {
-                // ---- 匹配失敗 ----
                 setMessage('😅 再試一次！', 'fail');
-                // 加錯誤動畫
                 first.el.classList.add('wrong');
                 second.el.classList.add('wrong');
-
                 setTimeout(() => {
-                    // 移除錯誤樣式
                     first.el.classList.remove('wrong');
                     second.el.classList.remove('wrong');
-                    // 翻回背面（如果還沒被匹配）
                     if (first.el.dataset.matched !== 'true') {
                         flipCard(first.el, false);
                     }
@@ -810,9 +820,7 @@
             }
         }
 
-        // ============================================================
-        //  遊戲完成
-        // ============================================================
+        // ----- 完成 -----
         function completeGame() {
             gameCompleted = true;
             stopTimer();
@@ -820,9 +828,7 @@
             launchConfetti();
         }
 
-        // ============================================================
-        //  撒花 🎉
-        // ============================================================
+        // ----- 撒花 -----
         function launchConfetti() {
             const container = confettiContainer;
             container.innerHTML = '';
@@ -844,62 +850,60 @@
                 piece.style.transform = `rotate(${Math.random() * 360}deg)`;
                 container.appendChild(piece);
             }
-            // 自動清除
             setTimeout(() => {
                 container.innerHTML = '';
             }, 6000);
         }
 
-        // ============================================================
-        //  重新開始
-        // ============================================================
-        function restartGame() {
+        // ----- 重置遊戲 -----
+        function resetGame() {
             stopTimer();
             resetTimer();
-            // 重置狀態
             flippedCards = [];
             matchedPairs = 0;
             isLocked = false;
             gameCompleted = false;
             updatePairCount();
             setMessage('🔄 重新開始！配對漢字與拼音吧！');
-
-            // 重洗卡牌
+            // 從當前詞庫生成卡片
             const raw = buildCardData();
             cards = shuffle(raw);
-
-            // 重繪
             renderCards();
-
-            // 清除撒花
             confettiContainer.innerHTML = '';
+            // 如果詞庫只有一組，直接提示不能遊戲（但最少會保留一組，邏輯上可玩但配對後立即完成）
+            if (wordPairs.length === 0) {
+                setMessage('⚠️ 請添加至少一組詞語！', 'fail');
+            } else {
+                setMessage('🎯 點擊卡牌，配對漢字與拼音！');
+            }
         }
 
         // ============================================================
         //  初始化
         // ============================================================
         function init() {
-            const raw = buildCardData();
-            cards = shuffle(raw);
-            renderCards();
-            setMessage('🎯 點擊卡牌，配對漢字與拼音！');
-            resetTimer();
-            matchedPairs = 0;
-            updatePairCount();
-            gameCompleted = false;
-            flippedCards = [];
-            isLocked = false;
-            confettiContainer.innerHTML = '';
+            // 加載預設詞庫
+            loadDefaultPairs();
 
-            // 重新開始按鈕
-            restartBtn.addEventListener('click', restartGame);
+            // 綁定事件
+            addWordBtn.addEventListener('click', addWordPair);
+            resetDefaultBtn.addEventListener('click', function() {
+                if (confirm('將覆蓋當前詞庫為預設四組詞語，確定嗎？')) {
+                    loadDefaultPairs();
+                }
+            });
+            restartBtn.addEventListener('click', resetGame);
+
+            // 按回車快速添加
+            pinyinInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') addWordPair();
+            });
+            charInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') pinyinInput.focus();
+            });
         }
 
-        // ============================================================
-        //  啟動
-        // ============================================================
         init();
     </script>
-
 </body>
 </html>
